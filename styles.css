@@ -904,6 +904,31 @@ body {
 .secondary-btn { background: transparent; color: var(--text); border: 2px solid var(--bg-card); }
 .secondary-btn:hover { border-color: var(--primary); }
 
+/* SVG Diagrams */
+.diagram-svg {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    margin: 1.5rem auto;
+    display: block;
+    background: #fff;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.diagram-container {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.diagram-container h4 {
+    color: #333;
+    margin-bottom: 1rem;
+}
+
 /* Factors Grid */
 .factors-grid {
     display: grid;

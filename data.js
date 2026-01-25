@@ -216,7 +216,49 @@ const topicsData = [
                         <h2>The Water Cycle</h2>
                         <p>The <strong>water cycle</strong> is the continuous movement of water between Earth's surface and the atmosphere.</p>
                         
-                        <img src="https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?w=800" alt="Rain and water cycle" class="content-image">
+                        <div class="diagram-container">
+                            <svg viewBox="0 0 500 300" class="diagram-svg">
+                                <defs>
+                                    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#87CEEB"/>
+                                        <stop offset="100%" style="stop-color:#E0F4FF"/>
+                                    </linearGradient>
+                                    <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#4A90D9"/>
+                                        <stop offset="100%" style="stop-color:#2E5A8B"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="0" y="0" width="500" height="200" fill="url(#skyGrad)"/>
+                                <circle cx="80" cy="50" r="35" fill="#FFD700"/>
+                                <g stroke="#FFD700" stroke-width="3">
+                                    <line x1="80" y1="5" x2="80" y2="-10"/>
+                                    <line x1="115" y1="25" x2="130" y2="15"/>
+                                    <line x1="125" y1="50" x2="140" y2="50"/>
+                                </g>
+                                <g fill="#fff">
+                                    <ellipse cx="350" cy="60" rx="50" ry="25"/>
+                                    <ellipse cx="320" cy="70" rx="35" ry="20"/>
+                                    <ellipse cx="380" cy="70" rx="40" ry="22"/>
+                                </g>
+                                <g fill="#4A90D9">
+                                    <ellipse cx="330" cy="100" rx="3" ry="6"/>
+                                    <ellipse cx="350" cy="110" rx="3" ry="6"/>
+                                    <ellipse cx="370" cy="105" rx="3" ry="6"/>
+                                    <ellipse cx="340" cy="120" rx="3" ry="6"/>
+                                </g>
+                                <polygon points="200,200 280,100 360,200" fill="#6B8E6B"/>
+                                <polygon points="280,100 310,130 280,130" fill="#fff"/>
+                                <rect x="0" y="200" width="500" height="100" fill="url(#waterGrad)"/>
+                                <g fill="none" stroke="#87CEEB" stroke-width="2" stroke-dasharray="5,3">
+                                    <path d="M 100 200 Q 120 150 140 100"/>
+                                    <path d="M 150 200 Q 180 140 200 80"/>
+                                </g>
+                                <text x="80" y="130" font-size="11" fill="#333" text-anchor="middle">Evaporation</text>
+                                <text x="350" y="45" font-size="11" fill="#333" text-anchor="middle">Condensation</text>
+                                <text x="350" y="145" font-size="11" fill="#333" text-anchor="middle">Precipitation</text>
+                                <text x="80" y="250" font-size="11" fill="#fff" text-anchor="middle">Collection</text>
+                            </svg>
+                        </div>
                         
                         <div class="cycle-steps">
                             <div class="step">
