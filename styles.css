@@ -904,6 +904,53 @@ body {
 .secondary-btn { background: transparent; color: var(--text); border: 2px solid var(--bg-card); }
 .secondary-btn:hover { border-color: var(--primary); }
 
+/* Factors Grid */
+.factors-grid {
+    display: grid;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.factor-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 1.5rem;
+    position: relative;
+    border-left: 4px solid var(--primary);
+}
+
+.factor-num {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 36px;
+    height: 36px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+}
+
+.factor-card h4 {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+}
+
+.example-box {
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+}
+
+.example-box strong {
+    color: var(--secondary);
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 1rem; padding: 1rem; }

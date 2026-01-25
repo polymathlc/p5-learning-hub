@@ -147,6 +147,69 @@ const topicsData = [
                 `
             },
             {
+                title: "Factors Affecting Evaporation",
+                content: `
+                    <div class="content-block">
+                        <h2>3 Factors That Affect Rate of Evaporation</h2>
+                        <img src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=800" alt="Drying clothes" class="content-image">
+                        
+                        <p>Not all water evaporates at the same rate. <strong>Three main factors</strong> affect how fast water evaporates:</p>
+                        
+                        <div class="factors-grid">
+                            <div class="factor-card">
+                                <span class="factor-num">1</span>
+                                <h4>🌡️ Temperature</h4>
+                                <p><strong>Higher temperature = Faster evaporation</strong></p>
+                                <p>When temperature is higher, water particles gain more heat energy and move faster. They can escape from the water surface more easily.</p>
+                                <div class="example-box">
+                                    <strong>Example:</strong> Clothes dry faster on a hot sunny day than on a cool cloudy day.
+                                </div>
+                            </div>
+                            
+                            <div class="factor-card">
+                                <span class="factor-num">2</span>
+                                <h4>📐 Surface Area</h4>
+                                <p><strong>Larger surface area = Faster evaporation</strong></p>
+                                <p>A larger surface area exposed to air allows more water particles to escape at the same time.</p>
+                                <div class="example-box">
+                                    <strong>Example:</strong> Water in a wide plate evaporates faster than water in a narrow cup (same amount of water).
+                                </div>
+                            </div>
+                            
+                            <div class="factor-card">
+                                <span class="factor-num">3</span>
+                                <h4>💨 Wind / Air Movement</h4>
+                                <p><strong>More wind = Faster evaporation</strong></p>
+                                <p>Moving air carries away water vapour from above the water surface, allowing more water to evaporate.</p>
+                                <div class="example-box">
+                                    <strong>Example:</strong> Clothes dry faster on a windy day. A fan helps wet hair dry faster.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="key-points">
+                            <h3>📌 Remember: TEA helps water evaporate faster!</h3>
+                            <ul>
+                                <li><strong>T</strong>emperature (higher)</li>
+                                <li><strong>E</strong>xposed surface area (larger)</li>
+                                <li><strong>A</strong>ir movement (more wind)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="interactive-box" onclick="this.classList.toggle('revealed')">
+                            <p class="prompt">🤔 Why do we spread clothes out when drying instead of bunching them up?</p>
+                            <p class="answer">Spreading clothes out increases the surface area exposed to air, allowing water to evaporate faster!</p>
+                        </div>
+                        
+                        <div class="info-card blue">
+                            <h3>🔬 PSLE Tip: Experiment Questions</h3>
+                            <p>When comparing evaporation rates, make sure to identify which factor is being tested (the variable) and which factors are kept the same (controls).</p>
+                            <p><strong>Fair test:</strong> Change only ONE factor at a time!</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
                 title: "The Water Cycle",
                 content: `
                     <div class="content-block">
