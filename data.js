@@ -2,164 +2,6 @@
 // Based on Singapore P5 Math & Science Curriculum
 
 const subjectsData = {
-    math: {
-        name: "Mathematics",
-        icon: "🔢",
-        topics: [
-            {
-                id: "ratio",
-                name: "Ratio",
-                icon: "⚖️",
-                description: "Learn about comparing quantities",
-                questions: [
-                    {
-                        question: "The ratio of boys to girls in a class is 3:5. If there are 15 boys, how many girls are there?",
-                        options: ["20 girls", "25 girls", "30 girls", "35 girls"],
-                        correct: 1,
-                        explanation: "If 3 units = 15 boys, then 1 unit = 5. Girls = 5 units = 5 × 5 = 25 girls."
-                    },
-                    {
-                        question: "Tom and Jerry share $80 in the ratio 3:5. How much does Jerry get?",
-                        options: ["$30", "$40", "$50", "$60"],
-                        correct: 2,
-                        explanation: "Total units = 3 + 5 = 8. One unit = $80 ÷ 8 = $10. Jerry gets 5 × $10 = $50."
-                    },
-                    {
-                        question: "The ratio of red to blue marbles is 2:3. If there are 20 marbles in total, how many are red?",
-                        options: ["6", "8", "10", "12"],
-                        correct: 1,
-                        explanation: "Total units = 2 + 3 = 5. One unit = 20 ÷ 5 = 4. Red = 2 × 4 = 8 marbles."
-                    },
-                    {
-                        question: "Amy has 3 times as many stickers as Ben. If Amy has 36 stickers, how many does Ben have?",
-                        options: ["9", "12", "15", "18"],
-                        correct: 1,
-                        explanation: "Amy : Ben = 3 : 1. If Amy has 36, Ben has 36 ÷ 3 = 12 stickers."
-                    },
-                    {
-                        question: "A recipe uses flour and sugar in the ratio 4:1. If you use 200g of flour, how much sugar do you need?",
-                        options: ["40g", "50g", "60g", "80g"],
-                        correct: 1,
-                        explanation: "4 units = 200g, so 1 unit = 50g. Sugar = 1 unit = 50g."
-                    }
-                ]
-            },
-            {
-                id: "percentage",
-                name: "Percentage",
-                icon: "%",
-                description: "Master percentages and discounts",
-                questions: [
-                    {
-                        question: "What is 25% of 80?",
-                        options: ["15", "20", "25", "30"],
-                        correct: 1,
-                        explanation: "25% = 25/100 = 1/4. So 25% of 80 = 80 ÷ 4 = 20."
-                    },
-                    {
-                        question: "A shirt costs $50. During a sale, it has a 20% discount. What is the sale price?",
-                        options: ["$35", "$40", "$45", "$30"],
-                        correct: 1,
-                        explanation: "20% of $50 = $10 discount. Sale price = $50 - $10 = $40."
-                    },
-                    {
-                        question: "Express 3/4 as a percentage.",
-                        options: ["25%", "50%", "75%", "80%"],
-                        correct: 2,
-                        explanation: "3/4 = 3 ÷ 4 = 0.75 = 75%."
-                    },
-                    {
-                        question: "Mary scored 45 out of 50 in a test. What percentage did she score?",
-                        options: ["85%", "88%", "90%", "92%"],
-                        correct: 2,
-                        explanation: "45/50 = 90/100 = 90%."
-                    },
-                    {
-                        question: "A bag originally costs $120. After a discount, it costs $84. What is the percentage discount?",
-                        options: ["25%", "30%", "35%", "40%"],
-                        correct: 1,
-                        explanation: "Discount = $120 - $84 = $36. Percentage = (36/120) × 100 = 30%."
-                    }
-                ]
-            },
-            {
-                id: "proportion",
-                name: "Proportion",
-                icon: "📊",
-                description: "Understand direct and inverse proportion",
-                questions: [
-                    {
-                        question: "If 5 books cost $35, how much do 8 books cost?",
-                        options: ["$48", "$52", "$56", "$60"],
-                        correct: 2,
-                        explanation: "1 book = $35 ÷ 5 = $7. 8 books = 8 × $7 = $56."
-                    },
-                    {
-                        question: "A car travels 150 km in 3 hours. At the same speed, how far will it travel in 5 hours?",
-                        options: ["200 km", "225 km", "250 km", "275 km"],
-                        correct: 2,
-                        explanation: "Speed = 150 ÷ 3 = 50 km/h. In 5 hours = 50 × 5 = 250 km."
-                    },
-                    {
-                        question: "6 workers can complete a job in 12 days. How many days will 9 workers take?",
-                        options: ["6 days", "8 days", "10 days", "18 days"],
-                        correct: 1,
-                        explanation: "This is inverse proportion. 6 × 12 = 9 × x. x = 72 ÷ 9 = 8 days."
-                    },
-                    {
-                        question: "3 identical taps can fill a tank in 4 hours. How long will 6 taps take?",
-                        options: ["1 hour", "2 hours", "3 hours", "8 hours"],
-                        correct: 1,
-                        explanation: "Inverse proportion: 3 × 4 = 6 × x. x = 12 ÷ 6 = 2 hours."
-                    },
-                    {
-                        question: "If 12 pencils cost $4.80, how much do 20 pencils cost?",
-                        options: ["$6.00", "$7.00", "$8.00", "$9.00"],
-                        correct: 2,
-                        explanation: "1 pencil = $4.80 ÷ 12 = $0.40. 20 pencils = 20 × $0.40 = $8.00."
-                    }
-                ]
-            },
-            {
-                id: "fractions",
-                name: "Fractions",
-                icon: "½",
-                description: "Add, subtract, multiply and divide fractions",
-                questions: [
-                    {
-                        question: "What is 2/3 + 1/4?",
-                        options: ["3/7", "11/12", "5/7", "7/12"],
-                        correct: 1,
-                        explanation: "2/3 + 1/4 = 8/12 + 3/12 = 11/12."
-                    },
-                    {
-                        question: "What is 3/4 × 2/5?",
-                        options: ["5/9", "6/20", "3/10", "6/9"],
-                        correct: 2,
-                        explanation: "3/4 × 2/5 = (3×2)/(4×5) = 6/20 = 3/10."
-                    },
-                    {
-                        question: "What is 5/6 - 1/3?",
-                        options: ["4/3", "1/2", "2/3", "1/6"],
-                        correct: 1,
-                        explanation: "5/6 - 1/3 = 5/6 - 2/6 = 3/6 = 1/2."
-                    },
-                    {
-                        question: "What is 3/4 ÷ 1/2?",
-                        options: ["3/8", "3/2", "1/2", "6/4"],
-                        correct: 1,
-                        explanation: "3/4 ÷ 1/2 = 3/4 × 2/1 = 6/4 = 3/2 or 1½."
-                    },
-                    {
-                        question: "Simplify 12/18 to its lowest terms.",
-                        options: ["6/9", "4/6", "2/3", "3/4"],
-                        correct: 2,
-                        explanation: "12/18 ÷ 6/6 = 2/3."
-                    }
-                ]
-            }
-        ]
-    },
     science: {
         name: "Science",
         icon: "🔬",
@@ -398,16 +240,6 @@ const subjectsData = {
 
 // Flashcards data
 const flashcardsData = [
-    // Math
-    { front: "What is a ratio?", back: "A ratio compares two or more quantities of the same type.", subject: "math" },
-    { front: "How do you find percentage of a number?", back: "Multiply the number by the percentage and divide by 100.", subject: "math" },
-    { front: "What is direct proportion?", back: "When one quantity increases, the other increases by the same factor.", subject: "math" },
-    { front: "What is inverse proportion?", back: "When one quantity increases, the other decreases proportionally.", subject: "math" },
-    { front: "How do you simplify a fraction?", back: "Divide both numerator and denominator by their highest common factor.", subject: "math" },
-    { front: "What does 50% mean?", back: "50% means 50 out of 100, or half (1/2).", subject: "math" },
-    { front: "Ratio 3:5 means...", back: "For every 3 parts of one quantity, there are 5 parts of another.", subject: "math" },
-    { front: "How do you add fractions with different denominators?", back: "Find a common denominator, convert fractions, then add numerators.", subject: "math" },
-    
     // Science
     { front: "What is evaporation?", back: "The process where liquid water changes to water vapour (gas) by gaining heat.", subject: "science" },
     { front: "What is condensation?", back: "The process where water vapour changes to liquid water by losing heat.", subject: "science" },
@@ -427,8 +259,8 @@ const flashcardsData = [
 const achievementsData = [
     { id: "first_quiz", name: "First Steps", description: "Complete your first quiz", icon: "🎯", unlocked: false },
     { id: "perfect_score", name: "Perfect!", description: "Get 100% on a quiz", icon: "⭐", unlocked: false },
-    { id: "math_master", name: "Math Master", description: "Complete all Math topics", icon: "🔢", unlocked: false },
     { id: "science_star", name: "Science Star", description: "Complete all Science topics", icon: "🔬", unlocked: false },
+    { id: "explorer", name: "Explorer", description: "Try 3 different topics", icon: "🧭", unlocked: false },
     { id: "streak_3", name: "On Fire", description: "Maintain a 3-day streak", icon: "🔥", unlocked: false },
     { id: "streak_7", name: "Week Warrior", description: "Maintain a 7-day streak", icon: "💪", unlocked: false },
     { id: "flashcard_50", name: "Card Shark", description: "Review 50 flashcards", icon: "🎴", unlocked: false },

@@ -29,7 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
 function loadProgress() {
     const saved = localStorage.getItem('p5_progress');
     return saved ? JSON.parse(saved) : {
-        math: { completed: [], scores: {} },
         science: { completed: [], scores: {} },
         totalQuizzes: 0,
         flashcardsReviewed: 0
@@ -114,24 +113,20 @@ function updateStreakDisplay() {
 
 // Progress display
 function updateProgressDisplay() {
-    const mathTopics = subjectsData.math.topics.length;
     const scienceTopics = subjectsData.science.topics.length;
-    const mathCompleted = state.progress.math.completed.length;
     const scienceCompleted = state.progress.science.completed.length;
     
-    const mathPercent = Math.round((mathCompleted / mathTopics) * 100);
     const sciencePercent = Math.round((scienceCompleted / scienceTopics) * 100);
-    const totalPercent = Math.round(((mathCompleted + scienceCompleted) / (mathTopics + scienceTopics)) * 100);
     
     // Update header progress
-    document.getElementById('progressFill').style.width = totalPercent + '%';
-    document.getElementById('progressText').textContent = totalPercent + '%';
+    document.getElementById('progressFill').style.width = sciencePercent + '%';
+    document.getElementById('progressText').textContent = sciencePercent + '%';
     
     // Update subject progress
-    document.getElementById('mathProgress').style.width = mathPercent + '%';
-    document.getElementById('mathProgressText').textContent = mathPercent + '% complete';
-    document.getElementById('scienceProgress').style.width = sciencePercent + '%';
-    document.getElementById('scienceProgressText').textContent = sciencePercent + '% complete';
+    const scienceProgressEl = document.getElementById('scienceProgress');
+    const scienceProgressTextEl = document.getElementById('scienceProgressText');
+    if (scienceProgressEl) scienceProgressEl.style.width = sciencePercent + '%';
+    if (scienceProgressTextEl) scienceProgressTextEl.textContent = sciencePercent + '% complete';
 }
 
 // Screen navigation
@@ -328,11 +323,11 @@ function endQuiz() {
     if (state.progress.totalQuizzes >= 10) unlockAchievement('quiz_10');
     
     // Check subject completion
-    if (state.progress.math.completed.length === subjectsData.math.topics.length) {
-        unlockAchievement('math_master');
-    }
     if (state.progress.science.completed.length === subjectsData.science.topics.length) {
         unlockAchievement('science_star');
+    }
+    if (state.progress.science.completed.length >= 3) {
+        unlockAchievement('explorer');
     }
     
     // Display results
