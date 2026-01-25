@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P5 Learning Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">🎓 P5 Learning Hub</div>
+            <div class="progress-container">
+                <span class="progress-label">Progress</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0%</span>
+            </div>
+            <div class="streak">🔥 <span id="streakCount">0</span> day streak</div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Screen -->
+            <section id="homeScreen" class="screen active">
+                <h1 class="welcome-title">Welcome back! 👋</h1>
+                <p class="welcome-subtitle">What would you like to learn today?</p>
+                
+                <div class="subject-cards">
+                    <div class="subject-card math" onclick="selectSubject('math')">
+                        <div class="subject-icon">🔢</div>
+                        <h2>Mathematics</h2>
+                        <p>Ratio, Percentage, Proportions & more</p>
+                        <div class="subject-progress">
+                            <div class="mini-progress">
+                                <div class="mini-fill" id="mathProgress"></div>
+                            </div>
+                            <span id="mathProgressText">0% complete</span>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-card science" onclick="selectSubject('science')">
+                        <div class="subject-icon">🔬</div>
+                        <h2>Science</h2>
+                        <p>Water, Plants, Cells, Electricity & more</p>
+                        <div class="subject-progress">
+                            <div class="mini-progress">
+                                <div class="mini-fill" id="scienceProgress"></div>
+                            </div>
+                            <span id="scienceProgressText">0% complete</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="startQuickQuiz()">
+                        <span class="action-icon">⚡</span>
+                        Quick Quiz
+                    </button>
+                    <button class="action-btn" onclick="showFlashcards()">
+                        <span class="action-icon">🎴</span>
+                        Flashcards
+                    </button>
+                    <button class="action-btn" onclick="showAchievements()">
+                        <span class="action-icon">🏆</span>
+                        Achievements
+                    </button>
+                </div>
+            </section>
+
+            <!-- Topic Selection Screen -->
+            <section id="topicScreen" class="screen">
+                <button class="back-btn" onclick="goHome()">← Back</button>
+                <h1 id="subjectTitle"></h1>
+                <div class="topics-grid" id="topicsGrid"></div>
+            </section>
+
+            <!-- Quiz Screen -->
+            <section id="quizScreen" class="screen">
+                <div class="quiz-header">
+                    <button class="back-btn" onclick="exitQuiz()">✕ Exit</button>
+                    <div class="quiz-progress">
+                        <span id="questionCounter">1/10</span>
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" id="quizProgressFill"></div>
+                        </div>
+                    </div>
+                    <div class="quiz-timer" id="quizTimer">⏱️ 0:30</div>
+                </div>
+
+                <div class="quiz-content">
+                    <div class="question-card">
+                        <div class="question-topic" id="questionTopic"></div>
+                        <h2 class="question-text" id="questionText"></h2>
+                        <div class="question-image" id="questionImage"></div>
+                    </div>
+
+                    <div class="answers-grid" id="answersGrid"></div>
+
+                    <div class="quiz-feedback" id="quizFeedback">
+                        <div class="feedback-icon" id="feedbackIcon"></div>
+                        <p class="feedback-text" id="feedbackText"></p>
+                        <p class="feedback-explanation" id="feedbackExplanation"></p>
+                    </div>
+                </div>
+
+                <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+            </section>
+
+            <!-- Results Screen -->
+            <section id="resultsScreen" class="screen">
+                <div class="results-card">
+                    <div class="results-icon" id="resultsIcon">🎉</div>
+                    <h1 class="results-title" id="resultsTitle">Great Job!</h1>
+                    <div class="results-score">
+                        <span class="score-number" id="scoreNumber">8</span>
+                        <span class="score-total">/ 10</span>
+                    </div>
+                    <p class="results-message" id="resultsMessage">You're making excellent progress!</p>
+                    
+                    <div class="results-stats">
+                        <div class="stat">
+                            <span class="stat-value" id="correctCount">8</span>
+                            <span class="stat-label">Correct</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="incorrectCount">2</span>
+                            <span class="stat-label">Incorrect</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="timeSpent">2:30</span>
+                            <span class="stat-label">Time</span>
+                        </div>
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="primary-btn" onclick="retryQuiz()">Try Again</button>
+                        <button class="secondary-btn" onclick="goHome()">Back to Home</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flashcards Screen -->
+            <section id="flashcardsScreen" class="screen">
+                <button class="back-btn" onclick="goHome()">← Back</button>
+                <h1>📚 Flashcards</h1>
+                
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-inner" id="flashcardInner">
+                            <div class="flashcard-front">
+                                <p id="flashcardQuestion"></p>
+                            </div>
+                            <div class="flashcard-back">
+                                <p id="flashcardAnswer"></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flashcard-controls">
+                        <button class="fc-btn" onclick="prevCard()">← Previous</button>
+                        <span class="fc-counter" id="fcCounter">1 / 20</span>
+                        <button class="fc-btn" onclick="nextCard()">Next →</button>
+                    </div>
+                    
+                    <div class="flashcard-actions">
+                        <button class="know-btn" onclick="markKnown()">✓ I know this</button>
+                        <button class="review-btn" onclick="markReview()">↻ Need to review</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievements Screen -->
+            <section id="achievementsScreen" class="screen">
+                <button class="back-btn" onclick="goHome()">← Back</button>
+                <h1>🏆 Achievements</h1>
+                
+                <div class="achievements-grid" id="achievementsGrid"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
